@@ -1,0 +1,57 @@
+{
+  "name": "dsh-pocket-money",
+  "version": "0.2.0",
+  "private": true,
+  "description": "零花钱：在 DSH 侧栏品牌行显示峰谷呼吸灯与 DeepSeek 余额；点击任一打开统一组合面板，查看峰谷倒计时、余额拆分、官方充值入口、今日/本月估算用量与更新时间；并在底部统计栏追加本次对话花费。",
+  "license": "MIT",
+  "author": "BoomKaca",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoomKaca/dsh-pocket-money.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BoomKaca/dsh-pocket-money/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/rules.test.mjs test/session-cost.test.mjs test/usage.test.mjs test/safety.test.mjs test/host-routes.test.mjs test/host-edge-cases.test.mjs test/client-policy.test.mjs test/naming.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/rules.js && node --check lib/session-cost.js && node --check lib/usage.js && node --check lib/safety.js"
+  }
+}

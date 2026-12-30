@@ -1,0 +1,4 @@
+# 零花钱 / dsh-pocket-money — insert one Host row into the profile.
+- insert:
+    - id: pocket-money
+      name: dsh-pocket-money

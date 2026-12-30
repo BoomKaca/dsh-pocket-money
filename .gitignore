@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Local build, coverage, and release artifacts
+dist/
+coverage/
+*.tgz
+*.tar.gz
+*.zip
+
+# Local DSH profiles, caches, and runtime data must never be committed
+.dsh/
+plugin-data/
+profiles/
+cache.json
+
+# Logs, temporary files, and local environment
+*.log
+*.tmp
+*.tmpdir/
+.env
+.env.*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

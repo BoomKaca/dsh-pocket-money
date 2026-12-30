@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pocket Money",
+    "description": "Shows a peak/off-peak breathing light and DeepSeek balance in the sidebar brand row; hover the light to preview or click either the light or balance to pin one shared panel with the peak countdown, topped-up/granted split, official top-up link, today/month platform usage estimate, updated time, and a balance-source switcher. The composer stats bar keeps this conversation's estimated cost and per-turn breakdown. Balance and usage are read on the Host; no keys are stored."
+  }
+}
