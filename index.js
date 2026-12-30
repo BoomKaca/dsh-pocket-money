@@ -10,6 +10,9 @@
  *   - current conversation cost: parsed from the durable session log
  *
  * The browser only receives sanitized numbers, labels, times and error codes.
+ *
+ * Attribution: the account metadata shape is adapted from dsh-quota-inline 0.1.2
+ * (MIT, © 2026 pidongqianqian); see THIRD_PARTY_NOTICES.md. No endorsement is implied.
  */
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'

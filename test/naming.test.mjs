@@ -31,7 +31,7 @@ const retired = [
 test('the new name is complete across code, docs, locales and package metadata', () => {
   const pkg = JSON.parse(read('package.json'))
   assert.equal(pkg.name, 'dsh-pocket-money')
-  assert.equal(pkg.version, '0.2.0')
+  assert.equal(pkg.version, '0.2.1')
   assert.equal(pkg.private, true)
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.author, 'BoomKaca')
@@ -41,7 +41,7 @@ test('the new name is complete across code, docs, locales and package metadata',
   assert.equal(JSON.parse(read('locale', 'zh.json')).meta.title, '零花钱')
   assert.equal(JSON.parse(read('locale', 'en.json')).meta.title, 'Pocket Money')
   assert.match(read('README.md'), /^# 零花钱 · dsh-pocket-money/m)
-  assert.match(read('CHANGELOG.md'), /\[0\.2\.0\]/)
+  assert.match(read('CHANGELOG.md'), /\[0\.2\.1\]/)
   assert.match(read('LICENSE'), /Copyright \(c\) 2026 BoomKaca/)
   assert.match(read('client.js'), /const NS = 'pocket-money'/)
   assert.match(read('client.js'), /dsh-pocket-money\/source/)

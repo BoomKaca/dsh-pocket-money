@@ -1,6 +1,6 @@
 {
   "name": "dsh-pocket-money",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "零花钱：在 DSH 侧栏品牌行显示峰谷呼吸灯与 DeepSeek 余额；点击任一打开统一组合面板，查看峰谷倒计时、余额拆分、官方充值入口、今日/本月估算用量与更新时间；并在底部统计栏追加本次对话花费。",
   "license": "MIT",
@@ -34,6 +34,10 @@
     "locale",
     "icon.svg",
     "README.md",
+    "README.en.md",
+    "THIRD_PARTY_NOTICES.md",
+    "CONTRIBUTING.md",
+    "docs",
     "SECURITY.md",
     "CHANGELOG.md",
     "LICENSE"

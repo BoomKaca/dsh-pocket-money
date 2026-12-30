@@ -1,4 +1,22 @@
-// 零花钱 / dsh-pocket-money — browser half. No build step; the only Harness import is the official BrandWordmark.
+/**
+ * 零花钱 / dsh-pocket-money — browser half.
+ *
+ * Registers the DSH client slots (brand anchor, sidebar layout bridge, overlay
+ * trigger and composer-dock cost pill) and owns only presentation and UI state.
+ *
+ * Host/Client boundary: this file never reads credentials, account data or
+ * session logs. The Host routes return sanitized amounts, labels, model names,
+ * times and error codes; the only credential-adjacent value here is the
+ * selected source id kept in localStorage under SOURCE_KEY.
+ *
+ * Attribution: portions of the peak/off-peak indicator, dot styling, brand-slot
+ * integration and time helpers are adapted from dsh-peak-light 0.2.0
+ * (MIT, © 2026 chenwei2000007). The currency-symbol helper is adapted from
+ * dsh-quota-inline 0.1.2 (MIT, © 2026 pidongqianqian). See THIRD_PARTY_NOTICES.md;
+ * no endorsement by the original authors is implied.
+ *
+ * No build step; the only Harness import is the official BrandWordmark.
+ */
 window.__ModuleLoader__.load({
   id: 'dsh-pocket-money',
   factory(require) {
@@ -390,6 +408,11 @@ window.__ModuleLoader__.load({
     }
 
     // ---- sidebar layout bridge (footer action -> shell overlay rail dot) ----
+    //
+    // The footer slot reports whether the sidebar is wide. In wide mode the
+    // measured brand anchor drives the overlay position; in rail mode the brand
+    // row is gone, so the dot must remain a real, keyboard-accessible button at
+    // the bottom-left rather than an inert visual indicator.
 
     let layoutWide = null
     const layoutListeners = new Set()
@@ -456,6 +479,12 @@ window.__ModuleLoader__.load({
     }
 
     // ---- styles ------------------------------------------------------------
+    //
+    // Every class uses the plugin-owned `pm-` prefix and DSH theme tokens
+    // (--dsw-* / --dsh-*) so light/dark themes and future host theme changes do
+    // not require patching DSH's global CSS or collide with other plugins. The
+    // state dot keeps fixed peak/off-peak colors; the balance color is mixed
+    // from the theme tokens and intentionally never used as an alert color.
 
     const STYLE_ID = 'dsh-pocket-money/client.css'
     const CSS = `
@@ -712,6 +741,10 @@ window.__ModuleLoader__.load({
       const snapshot = useSyncExternalStore(subscribeStore, getStoreSnapshot, getStoreSnapshot)
       const anchor = useSyncExternalStore(subscribeBrandAnchor, getBrandAnchorSnapshot, getBrandAnchorSnapshot)
       const wide = useSyncExternalStore(subscribeLayout, getLayoutWide, () => null)
+      // The interactive trigger cannot live inside the official brand slot: that
+      // slot is wrapped in the aria-hidden New Session button. Measure an anchor
+      // there and render an accessible overlay button; when the sidebar is
+      // collapsed there is no anchor, so fall back to the bottom-left rail button.
       const mode = anchor !== null ? 'brand' : (wide === false ? 'rail' : null)
       const modeRef = useRef(mode)
       const data = snapshot.data
@@ -761,9 +794,10 @@ window.__ModuleLoader__.load({
         }
       }
 
-      // Remember the real mouse position so the preview opens beside the
-      // cursor instead of at a fixed screen edge. Keyboard activation has no
-      // pointer coordinates and falls back to the trigger anchor.
+      // Preview follows the pointer while unpinned so it opens beside the cursor
+      // instead of a fixed screen edge; clicking pins the last position and freezes
+      // following. Keyboard activation has no pointer coordinates, so the layout
+      // effect falls back to the trigger anchor when pointerRef is empty.
       const trackPointer = (event) => {
         if (!event || typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return
         const x = Math.round(event.clientX)
@@ -820,6 +854,11 @@ window.__ModuleLoader__.load({
         }
       }
 
+      // Hover closes after a short grace period so the pointer can travel into
+      // the panel. A click pins it; a second trigger click, an outside pointerdown,
+      // or Escape closes it even while pinned. The outside listener is registered
+      // only while the panel is open and in capture phase, so portaled panel
+      // children still count as inside and no global pointer trap remains.
       const onTriggerClick = (event) => {
         trackPointer(event)
         clearCloseTimer()
@@ -1006,6 +1045,9 @@ window.__ModuleLoader__.load({
       const triggerRef = useRef(null)
       const panelRef = useRef(null)
 
+      // Conversation cost is session-scoped. Clear data, failure, stale and popup
+      // state before the next fetch so the previous conversation's amount cannot
+      // flash, or be mistaken for the new conversation, while the request runs.
       useEffect(() => {
         setCostData(null)
         setFailed(false)
@@ -1017,6 +1059,9 @@ window.__ModuleLoader__.load({
         if (!sessionId) return undefined
         let cancelled = false
         const timers = []
+        // A failed refresh keeps the last successful value only for this session
+        // and marks it stale; the popup shows that provenance. Switching sessions
+        // resets the component above, so a stale amount can never cross sessions.
         const fetchCost = async () => {
           try {
             const response = await fetch(`${SESSION_ROUTE}?sessionId=${encodeURIComponent(sessionId)}`, {
@@ -1056,6 +1101,9 @@ window.__ModuleLoader__.load({
         }
       }, [sessionId, usageStamp])
 
+      // Clicks inside the portaled popup must not close it; only an outside
+      // pointerdown or Escape does. The listeners exist only while the popup is
+      // open, so they cannot interfere with other DSH overlays.
       useEffect(() => {
         if (!open) return undefined
         const onPointer = (event) => {
@@ -1170,6 +1218,10 @@ window.__ModuleLoader__.load({
     }
 
     // ---- plugin entry ------------------------------------------------------
+    //
+    // Registration is declarative: slots and dictionaries are owned by the DSH
+    // registry, while styles and locale registration are tied to ctx.effect so
+    // reloading or disabling the plugin cleans up without touching host DOM.
 
     const inject = ['slots', 'locale']
 
